@@ -1,0 +1,192 @@
+/* The native modal keeps keyboard focus and the previous scroll position. */
+html:has(body > dialog.og-gallery[open]) { overflow:hidden; overscroll-behavior:none }
+.og-gallery {
+  --og-teal:#58c6bf;
+  --og-muted:#c1b59f;
+  --og-gap:clamp(12px,1.67vw,36px);
+  --og-ease:cubic-bezier(.22,.76,.24,1);
+  --og-top:env(safe-area-inset-top,0px);
+  --og-bottom:env(safe-area-inset-bottom,0px);
+  --og-height:calc(100dvh - var(--og-top) - var(--og-bottom));
+  --og-center:calc(var(--og-top) + var(--og-height) * .468);
+  --og-h:min(calc(var(--og-height) * .89),calc(var(--og-height) - 58px),calc(94vw / var(--og-ratio)));
+  --og-w:calc(var(--og-h) * var(--og-ratio));
+  --og-left:calc((100% - var(--og-w)) / 2);
+  --og-meta:calc(var(--og-center) + var(--og-h) / 2 + 1.2dvh);
+  --og-controls:calc(var(--og-top) + max(27px,6dvh));
+  position:fixed; inset:0; padding:0; margin:0; border:0; overflow:hidden;
+  width:100%; height:100dvh; max-width:none; max-height:none;
+  background:transparent; color:var(--ivory,#ffeac9); touch-action:none;
+  overscroll-behavior:contain; user-select:none; -webkit-user-select:none;
+  -webkit-touch-callout:none;
+}
+.og-gallery::backdrop { background:transparent }
+.og-gallery.og-album {
+  --og-h:min(calc(var(--og-height) * .77),calc(var(--og-height) - 118px),calc(80vw / var(--og-ratio)));
+  --og-center:calc(var(--og-top) + var(--og-height) * .437);
+  --og-meta:calc(var(--og-center) + var(--og-h) / 2 + 2.52dvh);
+}
+.og-gallery .og-veil { position:absolute; inset:0; background:#080605; opacity:.979 }
+.og-gallery .og-stage {
+  position:absolute; left:var(--og-left); top:calc(var(--og-center) - var(--og-h) / 2);
+  width:var(--og-w); height:var(--og-h); overflow:hidden; cursor:zoom-in;
+  outline-offset:2px; -webkit-tap-highlight-color:transparent;
+}
+.og-gallery .og-stage:focus-visible { outline:2px solid var(--og-teal) }
+.og-gallery .og-track { display:flex; gap:var(--og-gap); height:100% }
+.og-gallery .og-track img { flex:0 0 100%; width:100%; height:100%; object-fit:contain; min-width:0 }
+.og-gallery.og-window {
+  --og-h:min(calc(var(--og-height) * .89),calc(var(--og-height) - 58px),94vw);
+  --og-w:calc(var(--og-h) * .9335);
+}
+.og-gallery.og-window .og-stage { mix-blend-mode:lighten }
+.og-gallery.og-window .og-track img {
+  flex-basis:137%; height:auto; aspect-ratio:1; align-self:center; margin-left:-20.22%;
+  translate:0 1%; transform-origin:51.28% 49.04%;
+}
+.og-gallery .og-cover { position:absolute; object-fit:cover; pointer-events:none }
+.og-gallery:is(.og-zoomed,.og-resetting) .og-stage { overflow:visible }
+.og-gallery.og-zoomed .og-stage { cursor:grab }
+.og-gallery:is(.og-zoomed,.og-resetting) .og-track img[aria-hidden=true] { visibility:hidden }
+.og-gallery.og-zoomed.og-dragging .og-stage { cursor:grabbing }
+.og-gallery:not(.og-dragging) .og-veil { transition:opacity .3s }
+.og-gallery:not(.og-dragging) .og-stage,
+.og-gallery:not(.og-dragging) .og-track,
+.og-gallery:not(.og-dragging) .og-track img { transition:transform .46s var(--og-ease) }
+.og-gallery button { color:inherit; min-width:44px; min-height:44px; display:grid; place-items:center }
+.og-gallery button:focus-visible { outline:2px solid var(--og-teal); outline-offset:-2px }
+.og-gallery button svg { fill:none; stroke:currentColor; stroke-width:2.6; transition:transform .25s }
+.og-gallery button:active svg { transform:scale(.92) }
+.og-gallery .og-close,.og-gallery .og-next,.og-gallery .og-prev {
+  position:absolute; z-index:2; width:clamp(44px,4vw,84px); aspect-ratio:1;
+  top:var(--og-center); transform:translate(-50%,-50%); line-height:0;
+}
+.og-gallery .og-close {
+  left:calc(100% - max(32px,6.67vw)); top:var(--og-controls);
+  filter:drop-shadow(0 1px 3px #100d0b);
+}
+.og-gallery .og-close svg { width:clamp(19px,2.6dvh,32px) }
+.og-gallery .og-prev { left:calc(var(--og-left) - min(5vw,90px)) }
+.og-gallery .og-next { left:calc(100% - var(--og-left) + min(5vw,90px)) }
+.og-gallery :is(.og-prev,.og-next) svg { height:clamp(23px,3.33dvh,44px) }
+.og-gallery button[aria-disabled=true] { cursor:default; color:#6c6258 }
+.og-gallery .og-info,.og-gallery .og-count,.og-gallery .og-thumbs,.og-gallery > button {
+  opacity:0; transition:opacity .22s ease,color .2s;
+}
+.og-gallery.og-shown:not(.og-pulling,.og-zoomed) :is(.og-info,.og-count,.og-thumbs,.og-prev,.og-next),
+.og-gallery.og-shown:not(.og-pulling) .og-close { opacity:1 }
+.og-gallery.og-shown :is(.og-info,.og-count,.og-thumbs,.og-prev,.og-next,.og-close) {
+  animation:og-arrive .52s ease;
+}
+@keyframes og-arrive { 0%,38% { opacity:0 } }
+.og-gallery:is(.og-zoomed,.og-pulling) :is(.og-prev,.og-next,.og-thumbs) { visibility:hidden }
+.og-gallery.og-zoomed .og-close { background:#130e0a90; border-radius:50% }
+.og-gallery .og-info {
+  position:absolute; top:var(--og-meta); width:95%; left:2.5%; text-align:center;
+  line-height:1.13; pointer-events:none;
+}
+.og-gallery .og-title { font-size:clamp(22px,3.93dvh,58px); letter-spacing:-.025em }
+.og-gallery:not(.og-album) .og-title,.og-gallery .og-title em {
+  font-family:"Baskerville","Times New Roman","Songti SC",serif;
+  font-style:italic; font-weight:400;
+}
+.og-gallery.og-album .og-info { left:var(--og-left); width:calc(var(--og-w) - 100px); text-align:left }
+.og-gallery.og-album .og-title {
+  font-size:clamp(21px,min(4dvh,3.6vw),58px); font-weight:750; letter-spacing:-.045em;
+}
+.og-gallery .og-title em { font-size:1.18em; letter-spacing:-.028em }
+.og-gallery .og-title span { color:var(--og-teal); font-weight:500; margin-inline:.12em }
+.og-gallery .og-caption {
+  color:var(--og-muted); margin-top:.75dvh;
+  font-size:clamp(14px,min(2.4dvh,2vw),31px); line-height:1.25;
+}
+.og-gallery .og-count {
+  position:absolute; top:calc(var(--og-meta) + 1.14dvh); right:calc(var(--og-left) + .7vw);
+  color:var(--og-muted); font-size:clamp(15px,2.69dvh,38px); font-variant-numeric:tabular-nums;
+  word-spacing:.14em; pointer-events:none;
+}
+.og-gallery .og-count b { color:var(--ivory); display:inline-block; font-size:1.08em }
+.og-gallery .og-thumbs {
+  position:absolute; top:calc(var(--og-meta) + 7.15dvh - 22px);
+  right:var(--og-left); display:flex; align-items:center;
+}
+.og-gallery .og-thumbs button {
+  width:clamp(32px,4.44dvh,62px); min-width:0; position:relative;
+}
+.og-gallery .og-thumbs button::after {
+  content:""; position:absolute; width:81%; height:clamp(2px,.32dvh,5px); background:#6c6258;
+}
+.og-gallery .og-thumbs button[aria-current=true]::after { background:var(--og-teal) }
+.og-gallery .og-thumbs img {
+  position:absolute; width:clamp(76px,6vw,130px); height:auto; aspect-ratio:1.5;
+  bottom:145%; opacity:0; object-fit:cover; pointer-events:none;
+  transform:translateY(8px); transition:opacity .22s,transform .24s;
+}
+.og-gallery:not(.og-phone) .og-thumbs button:is(:hover,:focus-visible) img {
+  opacity:1; transform:none; z-index:1; box-shadow:0 6px 22px #080605a6;
+}
+.og-gallery:not(.og-album) :is(.og-prev,.og-next,.og-count,.og-thumbs,.og-caption) { display:none }
+@media (hover:hover) {
+  .og-gallery button:not([aria-disabled=true]):hover { color:var(--og-teal) }
+  .og-gallery .og-prev:not([aria-disabled=true]):hover svg { transform:translateX(-3px) }
+  .og-gallery .og-next:not([aria-disabled=true]):hover svg { transform:translateX(3px) }
+  .og-gallery .og-close:hover svg { transform:scale(1.12) }
+}
+
+/* Portrait phones: the count moves above the print, and the desktop
+   progress marks open out into a thumb strip below the caption. */
+.og-gallery.og-phone {
+  --og-h:min(calc(var(--og-height) * .69),calc(100vw / var(--og-ratio)));
+  --og-center:calc(var(--og-top) + var(--og-height) * .457);
+  --og-controls:calc(var(--og-top) + max(27px,4.25dvh));
+  --og-meta:calc(var(--og-center) + var(--og-h) / 2 + 1.85dvh);
+  --og-gap:2.22vw;
+}
+.og-gallery.og-phone .og-veil { opacity:1 }
+.og-gallery.og-phone.og-window {
+  --og-h:min(calc(var(--og-height) * .715),117.78vw);
+  --og-w:calc(var(--og-h) * .849);
+}
+.og-gallery.og-phone.og-window .og-track img { flex-basis:135.6%; margin-left:-19.64% }
+.og-gallery.og-phone .og-title { font-size:clamp(25px,7.58vw,52px) }
+.og-gallery.og-phone .og-close { left:calc(100% - max(28px,8.52vw)) }
+.og-gallery.og-phone .og-close svg { width:clamp(18px,4.5vw,28px) }
+.og-gallery.og-phone.og-album {
+  --og-h:min(calc(var(--og-height) * .443),calc(100vw / var(--og-ratio)));
+  --og-center:calc(var(--og-top) + var(--og-height) * .384);
+  --og-meta:calc(var(--og-center) + var(--og-h) / 2 + 3dvh);
+}
+.og-gallery.og-phone :is(.og-prev,.og-next) { display:none }
+.og-gallery.og-phone.og-album .og-info { width:90%; left:5% }
+.og-gallery.og-phone.og-album .og-title { font-size:clamp(20px,min(6.3vw,4.75dvh),50px) }
+.og-gallery.og-phone .og-caption { font-size:clamp(14px,min(3.97vw,2.81dvh),24px); margin-top:1.35dvh }
+.og-gallery.og-phone .og-count {
+  top:var(--og-controls); left:7.4vw; right:auto; transform:translateY(-50%);
+  font-size:clamp(15px,4.08vw,26px);
+}
+.og-gallery.og-phone .og-thumbs {
+  top:calc(var(--og-top) + var(--og-height) * .731); left:5%; right:5%; gap:1.94vw;
+  overflow:auto hidden; scrollbar-width:none; touch-action:pan-x; padding:0 0 10px;
+}
+.og-gallery.og-phone .og-thumbs button {
+  flex:0 0 28.65vw; width:auto; aspect-ratio:1.5; min-height:0;
+}
+.og-gallery.og-phone .og-thumbs img {
+  position:relative; width:100%; bottom:auto; opacity:.43; transform:translateY(1.5vw);
+}
+.og-gallery.og-phone .og-thumbs [aria-current=true] img { opacity:1; transform:none }
+.og-gallery.og-phone .og-thumbs button::after {
+  width:100%; height:2vw; top:calc(100% + .8vw);
+  background:url("art/teal.webp") center/100% 100% no-repeat;
+  opacity:0; transition:opacity .2s;
+}
+.og-gallery.og-phone .og-thumbs button[aria-current=true]::after { opacity:1 }
+@media (max-height:520px) and (orientation:landscape) {
+  .og-gallery.og-album { --og-h:min(calc(var(--og-height) - 94px),calc(76vw / var(--og-ratio))) }
+  .og-gallery.og-album .og-title { font-size:19px }
+  .og-gallery .og-thumbs { top:calc(var(--og-meta) + 20px) }
+  .og-gallery .og-caption { margin-top:2px; font-size:13px }
+}
+@media (prefers-reduced-motion:reduce) {
+  .og-gallery *, .og-gallery *::after { animation:none!important; transition:none!important }
+}

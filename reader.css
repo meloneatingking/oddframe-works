@@ -1,0 +1,261 @@
+/* Article measures follow the 1184 px and 984 px spreads in the two reading studies. */
+.reader {
+  --spread: min(1280px, max(61.667vw, min(70vw, 720px)));
+  --ink: #ffebcc;
+  --quiet: #c6b79f;
+  --display: Baskerville, "Times New Roman", "Songti SC", serif;
+  --type: "Helvetica Neue", Helvetica, Arial, "PingFang SC", sans-serif;
+  position: relative;
+  overflow: clip;
+  color: var(--ink);
+  font-family: var(--type);
+  background: #080604;
+}
+.reader-paper, .reader-bar, .reader-underlay {
+  transform: translateX(var(--drag, 0));
+  transition: transform 220ms cubic-bezier(.18,.78,.31,1), opacity 220ms;
+}
+.reader-underlay {
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  transform: translateX(calc((var(--drag, 0px) - 100%) * .2083));
+  opacity: .53;
+  background: radial-gradient(ellipse at 52% 39%, #130f0b, #0b0907 79%);
+}
+.reader-dragging :is(.reader-paper, .reader-bar, .reader-underlay) { transition: none }
+.reader-paper {
+  min-height: 100svh;
+  background: radial-gradient(ellipse at 50% 38%, #130e0b, #090706 78%);
+  box-shadow: -12px 0 18px #0006;
+}
+.reader-paper::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: url("./art/paper.png");
+  mix-blend-mode: soft-light;
+  opacity: .1;
+}
+
+/* Keep the bar outside the moving sheet so edge gestures never change its scroll origin. */
+.reader-tools { position: fixed; inset: 0; z-index: 6; overflow: clip; pointer-events: none }
+.reader-bar {
+  position: relative;
+  min-height: calc(var(--space) + max(82px, 5.83vw));
+  background: linear-gradient(#0b0807 0 71%, transparent);
+}
+.reader-progress {
+  position: absolute;
+  inset: 0 0 auto;
+  height: clamp(2px, .208vw, 4px);
+  background: #f04721;
+  transform-origin: 0 50%;
+  transform: scaleX(0);
+}
+.reader-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin: auto;
+  width: var(--page);
+  padding-top: calc(var(--space) + max(10px, 1.2vw));
+  container-type: inline-size;
+}
+.reader-tools button { pointer-events: auto; min-height: 44px }
+.reader-home { width: max(5.22cqw, 56px) }
+.reader-top nav { font-family: var(--type); font-weight: 400 }
+.reader-top nav button { position: relative }
+.reader-articles::after, .reader-by b::after, .reader-last::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  width: 104%;
+  height: .35em;
+  background: url("./art/teal.webp") left center / 100% 100% no-repeat;
+}
+.reader-articles::after { bottom: 0 }
+.reader-sound { width: max(2cqw, 25px); display: grid; place-items: center }
+.reader-sound svg { width: 100%; height: auto }
+.reader-sound[aria-pressed="true"] .mute, .reader-sound[aria-pressed="false"] .waves { display: none }
+.reader-back {
+  position: absolute;
+  top: calc(var(--space) + max(88px, 8.07vw));
+  left: min(calc((100% - var(--page)) / 2), calc((100% - var(--spread)) / 2 - 94px));
+  transform: translateY(-50%);
+  display: flex;
+  align-items: center;
+  gap: .61em;
+  font-size: clamp(15px, 1.355vw, 28px);
+}
+.reader-back svg { width: 1.18em; height: 1em; transition: translate .22s ease }
+@media (hover: hover) {
+  .reader-back:hover { color: #52c4bb }
+  .reader-back:hover svg { translate: -.21em 0 }
+  .reader-home img { transition: transform .32s ease }
+  .reader-home:hover img { transform: rotate(-7deg) scale(1.05) }
+}
+
+.reader-sheet {
+  position: relative;
+  width: var(--spread);
+  margin: auto;
+  padding-block: var(--space) env(safe-area-inset-bottom);
+  container-type: inline-size;
+  outline: none;
+}
+.reader-opening { padding-block: max(90px, 12.84cqw) 3.84cqw }
+.reader-sheet :is(h1, h2, p, hr), .reader-by { width: 80.068%; margin-inline: auto }
+.reader-sheet h1, .reader-sheet h2 {
+  height: auto;
+  white-space: normal;
+  font-family: var(--type);
+  font-weight: 700;
+  font-size: 9.797cqw;
+  line-height: 1.12;
+  letter-spacing: -.0474em;
+  text-indent: -.07em;
+}
+.reader-sheet em {
+  font: italic 1.086em/1 var(--display);
+  letter-spacing: -.038em;
+}
+.reader-by {
+  display: flex;
+  align-items: baseline;
+  gap: .6em;
+  margin-top: 1.95cqw;
+  font-size: max(14px, 2.112cqw);
+  color: var(--quiet);
+}
+.reader-by b { position: relative; color: var(--ink); font-size: 1.04em; margin-right: .51em }
+.reader-by b::after { top: 91%; left: -4%; width: 115%; height: .27em }
+.reader-by span::before { content: "·"; margin-right: .69em }
+.reader-hero { display: block; object-fit: cover; width: 100%; height: auto }
+.reader-hero[src$="frame.webp"] { aspect-ratio: 1184 / 548 }
+.reader-body { padding: 2.803cqw 0 4.73cqw }
+.reader-body p {
+  color: #eedabe;
+  font: max(17px, 2.787cqw)/1.485 Georgia, "Songti SC", serif;
+  letter-spacing: .0018em;
+}
+.reader-body p + p { margin-top: .879em }
+.reader-body p > span { white-space: nowrap }
+.reader-studies {
+  width: 95.946%;
+  margin: 4.73cqw auto 0;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 2.365cqw;
+}
+.reader-crop, .reader-detail { position: relative; overflow: hidden }
+.reader-crop { aspect-ratio: 554 / 405 }
+.reader-crop img {
+  position: absolute;
+  width: calc(100% * var(--source-w) / var(--crop-w));
+  height: calc(100% * var(--source-h) / var(--crop-h));
+  left: calc(-100% * var(--x) / var(--crop-w));
+  top: calc(-100% * var(--y) / var(--crop-h));
+}
+.reader-pencil { --source-w: 1774; --source-h: 887; --crop-w: 533; --crop-h: 402; --x: 462; --y: 157 }
+.reader-painted { --source-w: 1254; --source-h: 1254; --crop-w: 418; --crop-h: 315; --x: 289; --y: 374 }
+.reader-studies figcaption {
+  display: block;
+  min-height: 0;
+  margin-top: 1.35cqw;
+  color: var(--quiet);
+  font: max(13px, 1.859cqw)/1.22 var(--type);
+}
+.reader-body hr { margin-block: 6.59cqw 12.67cqw; border: none; border-top: 1px solid #eedabe3b }
+.reader-body h2 { font-size: 5.574cqw; letter-spacing: -.042em }
+.reader-body h2 em { font-size: 1.182em; letter-spacing: -.032em }
+.reader-body h2 + p { margin-top: 1.18cqw }
+.reader-detail { width: 96.62%; aspect-ratio: 1144 / 508; margin: 2.7cqw auto 0 }
+.reader-print {
+  position: absolute;
+  width: calc(100% * 1254 / 933);
+  transform: translate(calc(-100% * 160 / 1254), calc(-100% * 362 / 1254));
+}
+.reader-print canvas {
+  position: absolute;
+  width: calc(100% * 152 / 1254);
+  left: calc(100% * 735 / 1254);
+  top: calc(100% * 493 / 1254);
+}
+.reader-body .reader-last {
+  position: relative;
+  margin-top: 5.912cqw;
+  color: var(--ink);
+  font: italic 3.632cqw/1.2 var(--display);
+  letter-spacing: -.007em;
+}
+.reader-last::after { top: 116%; width: 14.14%; height: .17em }
+.reader:lang(zh-Hans) .reader-body p:not(.reader-last) { line-height: 1.77 }
+.reader:lang(zh-Hans) .reader-sheet :is(h1, h2) { letter-spacing: -.02em }
+.reader:lang(zh-Hans) .reader-sheet em { letter-spacing: 0 }
+
+.reader-panorama { width: 96.62%; margin: 5cqw auto }
+.reader-passport {
+  display: grid;
+  grid-template-columns: 1.2fr 1fr;
+  gap: 5cqw;
+  width: 80.068%;
+  margin-inline: auto;
+}
+.reader-passport > div { display: flex; flex-direction: column; justify-content: space-between }
+.reader-passport p { width: 100% }
+.reader-passport div img { width: 43%; margin-top: 2cqw }
+.reader-stamps { background: #ffeac9; padding: 1.2cqw; filter: sepia(.24) }
+
+.reader-narrow { --spread: min(91.112vw, 550px) }
+.reader-narrow .reader-bar {
+  min-height: calc(var(--space) + clamp(65px, 18.7vw, 108px));
+  background: linear-gradient(#0b0807 0 77%, transparent);
+}
+.reader-narrow .reader-progress { height: clamp(2px, .74vw, 4px) }
+.reader-narrow .reader-top {
+  width: var(--spread);
+  justify-content: end;
+  padding-top: calc(var(--space) + clamp(4px, 1.33vw, 13px));
+}
+.reader-narrow .reader-home { width: 11.7cqw; min-width: 40px }
+.reader-narrow .reader-top nav { display: none }
+.reader-narrow .reader-back {
+  left: calc(50% - var(--spread) * .483);
+  top: calc(var(--space) + clamp(30px, 8.7vw, 52px));
+  font-size: clamp(16px, 4.44vw, 23px);
+  letter-spacing: -.02em;
+  gap: .55em;
+}
+.reader-narrow .reader-opening { padding-block: 22.8cqw 8.03cqw }
+.reader-narrow .reader-sheet :is(h1, h2, p, hr), .reader-narrow .reader-by { width: 96.14% }
+.reader-narrow .reader-sheet h1 { font-size: 12.906cqw; letter-spacing: -.05em; text-indent: -.04em }
+.reader-narrow .reader-sheet h1 em { font-size: 1.134em; letter-spacing: -.036em }
+.reader-narrow .reader-by { font-size: max(14px, 4.268cqw); margin-top: 6.4cqw; gap: .58em; letter-spacing: -.012em }
+.reader-narrow .reader-by b { margin-right: .12em }
+.reader-narrow .reader-by b::after { top: 97%; width: 110% }
+.reader-narrow .reader-hero[src$="frame.webp"] { aspect-ratio: 984 / 654 }
+.reader-narrow .reader-body { padding: 9.65cqw 0 32cqw }
+.reader-narrow .reader-body p:not(.reader-last) { font-size: max(17px, 5.386cqw); line-height: 1.547; letter-spacing: .00075em }
+.reader-narrow .reader-body p + p { margin-top: 1.038em }
+.reader-narrow .reader-studies { width: 100%; grid-template-columns: 1fr; gap: 11.99cqw; margin-top: 10.45cqw }
+.reader-narrow .reader-crop { aspect-ratio: 984 / 688 }
+.reader-narrow .reader-pencil { --crop-w: 554; --crop-h: 405; --x: 454; --y: 151 }
+.reader-narrow .reader-painted { --crop-w: 447; --crop-h: 325; --x: 271; --y: 365 }
+.reader-narrow figcaption { margin: 3.91cqw 0 0 .61cqw; font-size: max(14px, 4.065cqw); letter-spacing: -.004em }
+.reader-narrow hr { margin-block: 15.5cqw 7.93cqw }
+.reader-narrow .reader-body h2 { font-size: 10.57cqw; letter-spacing: -.05em }
+.reader-narrow .reader-body h2 + p { margin-top: 7.31cqw }
+.reader-narrow .reader-detail { width: 100%; aspect-ratio: 1; margin-top: 9.45cqw }
+.reader-narrow .reader-print {
+  width: calc(100% * 1254 / 954);
+  transform: translate(calc(-100% * 148 / 1254), calc(-100% * 148 / 1254));
+}
+.reader-narrow .reader-last { margin-top: 15.7cqw; font-size: 8.33cqw; letter-spacing: -.011em }
+.reader-narrow .reader-last::after { top: 130%; width: 28.3%; height: .23em }
+.reader-narrow .reader-panorama { width: 100%; margin: 10cqw auto }
+.reader-narrow .reader-passport { display: block; width: 100% }
+.reader-narrow .reader-passport div img { width: 40%; margin: 10cqw auto -1.6cqw }
+.reader-narrow .reader-stamps { padding: 2.6cqw }

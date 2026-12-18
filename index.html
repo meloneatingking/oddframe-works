@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#0e0b09">
+  <meta name="description" content="Oddframe Works — indie games, prototypes and visual notes by Halfbeat.">
+  <title>Oddframe Works · Halfbeat</title>
+  <link rel="icon" type="image/webp" href="art/of.webp">
+  <link rel="preload" href="art/portrait.webp" as="image">
+  <link rel="preload" href="art/eye.png" as="image">
+  <link rel="stylesheet" href="./home.css">
+  <link rel="stylesheet" href="./sections.css">
+  <link rel="stylesheet" href="./labs.css">
+  <link rel="stylesheet" href="./gallery.css">
+  <link rel="stylesheet" href="./reader.css">
+  <script>
+    // Choose a first frame before painting, including when storage is blocked.
+    (() => {
+      const root = document.documentElement;
+      let seen;
+      try {
+        seen = localStorage.getItem('of.intro.v2');
+        if (localStorage.getItem('of.lang') === 'zh') root.lang = 'zh-Hans';
+      } catch {}
+      const intro = new URLSearchParams(location.search).get('intro');
+      if (['labs','articles'].includes(location.pathname.split('/').pop())) root.classList.add('entering-section');
+      else if (!matchMedia('(prefers-reduced-motion: reduce)').matches &&
+          (intro === '1' || (!seen && intro !== '0' && !location.hash))) {
+        root.classList.add('opening');
+      }
+      window.firstPaintGuard = setTimeout(() => root.classList.remove('opening','entering-section'), 7500);
+    })();
+  </script>
+  <script type="module" src="./home.js"></script>
+</head>
+<body>
+  <svg aria-hidden="true" width="0" height="0" style="position:absolute">
+    <symbol id="arrow" viewBox="0 0 32 32">
+      <path d="M4 28 27 5M6 5h21v21" fill="none" stroke="currentColor" stroke-width="3.1" />
+    </symbol>
+  </svg>
+  <div class="page">
+    <header>
+      <button class="replay enter" aria-label="Replay opening" title="Replay opening">
+        <img src="./art/of.webp" width="210" height="122" alt="OF">
+      </button>
+      <nav aria-label="Main">
+        <button class="nav-link enter" data-collection="labs"><span lang="en">Labs</span><span lang="zh-Hans">作品</span></button>
+        <button class="nav-link enter" data-collection="articles"><span lang="en">Articles</span><span lang="zh-Hans">图文</span></button>
+        <button class="language enter" aria-label="切换到中文"><span class="en-opt">EN</span><span class="slash"> / </span><span class="zh-opt">中</span></button>
+        <button class="audio" aria-label="Turn on sound" title="Turn on sound" aria-pressed="false">
+          <svg viewBox="0 0 34 30" aria-hidden="true">
+            <g fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M2 11h7l9-8v24l-9-8H2Z"/>
+              <path class="waves" d="M23 9a8.5 8.5 0 0 1 0 12m4-16a14 14 0 0 1 0 20"/>
+              <path class="mute" d="m23.5 11 8 8m0-8-8 8"/>
+            </g>
+          </svg>
+        </button>
+      </nav>
+    </header>
+    <main>
+      <section class="hero" aria-labelledby="brand">
+        <div id="landing">
+          <img class="fallback" src="./art/portrait.webp" alt="" fetchpriority="high" width="1254" height="1254">
+          <button class="wink" aria-label="Make Halfbeat blink"></button>
+        </div>
+        <div class="title-lockup">
+          <h1 id="brand" aria-label="Oddframe Works">
+            <span class="oddframe"><img src="./art/oddframe.webp" width="715" height="124" alt="Oddframe"></span>
+            <span class="works enter"><img src="./art/works.webp" width="397" height="122" alt="Works"></span>
+            <img class="stroke red" src="./art/red.webp" width="517" height="46" alt="">
+          </h1>
+          <p class="byline enter">
+            <span lang="en">indie games by </span><span lang="zh-Hans">独立游戏创作 · </span><span class="signature">Halfbeat<img class="stroke teal" alt="" width="159" height="16" src="./art/teal.webp"></span>
+          </p>
+        </div>
+      </section>
+      <div class="showcase">
+        <section class="collection labs" aria-labelledby="labs">
+          <h2 id="labs">
+            <button class="heading" data-collection="labs">
+              <span class="label enter"><img lang="en" class="label-art" src="./art/labs.webp" width="110" height="45" alt="Labs"><span lang="zh-Hans">作品</span></span>
+              <span class="rule"></span><svg aria-hidden="true" class="arrow enter"><use href="#arrow"/></svg>
+            </button>
+          </h2>
+          <div class="covers">
+            <button class="cover" data-art="0" aria-label="KILL Line · One More Day">
+              <picture>
+                <source media="(max-width: 700px), (max-width: 1120px) and (max-aspect-ratio: 9/10)" srcset="./art/railway-m.webp">
+                <img src="./art/railway.webp" alt="" width="709" height="330">
+              </picture>
+            </button>
+          </div>
+        </section>
+        <section class="collection articles" aria-labelledby="articles">
+          <h2 id="articles">
+            <button class="heading" data-collection="articles">
+              <span class="label enter"><img lang="en" class="label-art" src="./art/articles.webp" width="168" height="45" alt="Articles"><span lang="zh-Hans">图文</span></span>
+              <span class="rule"></span><svg aria-hidden="true" class="arrow enter"><use href="#arrow"/></svg>
+            </button>
+          </h2>
+          <div class="covers">
+            <button class="cover" data-art="1" aria-label="Sketchbook · Inside the frame">
+              <picture>
+                <source media="(max-width: 700px), (max-width: 1120px) and (max-aspect-ratio: 9/10)" srcset="./art/sketch-m.webp">
+                <img src="./art/sketch.webp" alt="" width="338" height="330">
+              </picture>
+            </button>
+            <button class="cover" data-art="2" aria-label="Los Angeles · Afterglow">
+              <picture>
+                <source media="(max-width: 700px), (max-width: 1120px) and (max-aspect-ratio: 9/10)" srcset="./art/sunset-m.webp">
+                <img src="./art/sunset.webp" alt="" width="345" height="330">
+              </picture>
+            </button>
+          </div>
+        </section>
+      </div>
+    </main>
+    <div class="shelf" role="main" aria-labelledby="shelf-name" hidden>
+      <div class="shelf-head">
+        <h1 id="shelf-name" tabindex="-1"></h1>
+        <img class="shelf-ink" alt="">
+        <p class="shelf-note"><span lang="en">Games, experiments &amp; things in progress.</span><span lang="zh-Hans">游戏、实验，还有正在创作的作品。</span></p>
+        <svg aria-hidden="true" class="shelf-path" viewBox="0 0 600 76" preserveAspectRatio="none">
+          <path pathLength="1" d="M1 74 598 2 536 75" stroke="#dfa119" fill="none" vector-effect="non-scaling-stroke"/>
+        </svg>
+        <img class="shelf-bits" alt="">
+      </div>
+      <div class="shelf-body"></div>
+    </div>
+  </div>
+
+  <div class="stage" aria-hidden="true">
+    <canvas class="air"></canvas>
+    <img src="./art/of.webp" class="seal" alt="">
+    <div class="portrait">
+      <div class="pieces"></div>
+      <div class="print">
+        <img src="./art/portrait.webp" alt="">
+        <canvas class="eye" width="152" height="245"></canvas>
+      </div>
+    </div>
+  </div>
+  <button class="skip"><span lang="en">Skip</span><span lang="zh-Hans">跳过</span><svg viewBox="0 0 20 20" aria-hidden="true"><path d="m4 4 7 6-7 6M15 4v12" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></button>
+
+  <div id="reading" hidden></div>
+</body>
+</html>

@@ -1,0 +1,252 @@
+/* The two print sizes and the offsets of their drawings follow the motion studies. */
+.lab-project {
+  --turn: -.6deg;
+  --tint: #c73912;
+  display: grid;
+  grid-template-columns: 61.06% minmax(0, 1fr);
+  grid-template-areas: "print copy";
+  align-items: center;
+  gap: 3.95cqw;
+  padding: 10.2cqw 0 7.25cqw;
+  scroll-margin-top: 6cqw;
+}
+.lab-project:first-child { padding-top: 3.7cqw }
+.lab-project + .lab-project { border-top: max(1px,.11cqw) solid #ffeac9d0 }
+.lab-project[data-project="garage-sale"] {
+  --turn: .64deg;
+  --tint: #166168;
+  grid-template-columns: minmax(0, 1fr) 61.06%;
+  grid-template-areas: "copy print";
+}
+.lab-project:last-child { padding-bottom: max(9cqw,env(safe-area-inset-bottom)) }
+.lab-copy { grid-area: copy; min-width: 0; font-family: system-ui, sans-serif }
+.lab-meta {
+  display: flex;
+  align-items: center;
+  gap: 1.65cqw;
+  font-size: max(14px,1.75cqw);
+  font-weight: 360;
+  margin: 0 0 2.22cqw;
+}
+.lab-folio { display: block; color: #ffb61c; font-size: 0; width: max(54px,7.5cqw) }
+.lab-folio svg { width: 100% }
+.lab-status { display: inline-flex; align-items: center; gap: .45em; white-space: nowrap }
+.lab-status::before, .lab-action::after {
+  content: "";
+  display: block;
+  background: url("art/red.webp") center / 100% 100% no-repeat;
+}
+.lab-status::before { width: 2.45em; height: .48em; transform: rotate(-3deg) }
+.lab-title {
+  margin: 0 0 0 -.038em;
+  font-size: 5.95cqw;
+  font-weight: 950;
+  letter-spacing: -.046em;
+  line-height: .89;
+  white-space: nowrap;
+}
+.lab-title em {
+  font: italic 400 1.04em/.85 Baskerville, "Times New Roman", serif;
+  letter-spacing: -.023em;
+}
+.lab-project[data-project="kill-line"] .lab-title em { display: block; margin-top: -.025em }
+html[lang="en"] .lab-project[data-project="kill-line"] .lab-title em {
+  width: fit-content;
+  transform-origin: left;
+  scale: 1.075 1;
+}
+html[lang="zh-Hans"] .lab-project:not([data-project="garage-sale"]) .lab-title {
+  font-size: 5.3cqw;
+  letter-spacing: -.04em;
+  line-height: 1;
+}
+html[lang="zh-Hans"] .lab-project[data-project="kill-line"] .lab-title em {
+  font-family: "Songti SC", STSong, serif;
+  margin-top: .13em;
+}
+.lab-description {
+  margin: 2.5cqw 0 0 .12em;
+  font-size: max(15px,1.98cqw);
+  font-weight: 360;
+  line-height: 1.22;
+  letter-spacing: .014em;
+}
+html[lang="zh-Hans"] .lab-description { line-height: 1.45; max-width: 14em; text-wrap: balance }
+.lab-action {
+  margin: 2.86cqw 0 0 .06em;
+  display: inline-flex;
+  gap: .54em;
+  position: relative;
+  align-items: center;
+  min-height: 44px;
+  padding-bottom: .48em;
+  font-weight: 860;
+  font-size: max(18px,2.48cqw);
+  letter-spacing: -.035em;
+}
+.lab-action svg { width: .8em; height: .8em; transition: translate .3s ease-out }
+.lab-action::after { position: absolute; bottom: 0; width: 109%; height: .6em; transition: width .3s ease-out }
+.lab-action:is(:hover,:focus-visible) svg { translate: .13em -.13em }
+.lab-action:is(:hover,:focus-visible)::after { width: 121% }
+
+/* Button bounds stay still. Only the print above the notes follows the pointer. */
+.lab-poster {
+  grid-area: print;
+  width: 100%;
+  aspect-ratio: 887/461;
+  position: relative;
+  isolation: isolate;
+  scroll-margin-top: 16cqw;
+  --rise: cubic-bezier(.25,.77,.28,1.1);
+  --fall: cubic-bezier(.42,0,.77,.62);
+}
+.lab-project[data-project="garage-sale"] .lab-poster { aspect-ratio: 1728/910 }
+.lab-project[data-project="museum-project"] .lab-poster { aspect-ratio: 1742/903 }
+.lab-poster > * { pointer-events: none; position: absolute }
+.lab-study {
+  width: 34.85%;
+  aspect-ratio: 2.61;
+  object-fit: cover;
+  border-radius: .24cqw;
+  box-shadow: .19cqw .46cqw .86cqw #000b;
+  filter: brightness(.92);
+  transition: transform .37s cubic-bezier(.48,0,.7,.74);
+}
+.lab-top { top: 9%; right: 12.8%; transition-delay: 80ms }
+.lab-bottom { bottom: 9%; left: 11.8% }
+.lab-raised .lab-study { transition: transform .49s var(--rise) .1s }
+.lab-raised .lab-top { transform: translate(47.7%,-133%) rotate(7.6deg) }
+.lab-raised .lab-bottom { transform: translate(-49.7%,101%) rotate(-5.9deg); transition-delay: .21s }
+.lab-project[data-project="museum-project"] .lab-top {
+  top: 0;
+  right: 0;
+  width: 22.5%;
+  aspect-ratio: 1;
+  border: .6cqw solid white;
+  border-radius: 0;
+  filter: sepia(.48) brightness(.89) saturate(1.38);
+  transform: translate(3%,-21%) rotate(10deg);
+}
+.lab-project[data-project="museum-project"] .lab-raised .lab-top { transform: translate(5%,-69%) rotate(7deg) }
+.lab-scrap {
+  width: 25.6%;
+  height: 15.7%;
+  left: 20%;
+  bottom: 9%;
+  background: var(--tint) url("art/paper.png") center / 80% auto;
+  background-blend-mode: soft-light;
+  clip-path: polygon(0 0,100% 0,100% 100%,93% 98%,76% 100%,70% 96%,62% 99%,55% 95%,47% 100%,36% 96%,31% 99%,18% 96%,0 100%);
+  transition: transform .37s var(--fall) 80ms;
+}
+.lab-raised .lab-scrap { transform: translateY(84%) rotate(10deg); transition: transform .4s var(--rise) .08s }
+.lab-lift {
+  inset: 0;
+  perspective: 92cqw;
+  box-shadow: 0 .25cqw .5cqw #0006;
+  transition: transform .44s var(--fall) 90ms, box-shadow .42s .09s;
+}
+.lab-raised .lab-lift {
+  transform: translateY(-3.7%) rotate(var(--turn)) scale(1.022);
+  box-shadow: .15cqw .95cqw 1.55cqw #000a;
+  transition: transform .49s var(--rise), box-shadow .4s;
+}
+.lab-print {
+  position: absolute;
+  inset: 0;
+  clip-path: polygon(0 0,16% 0,35% 0,56% 0,78% 0,100% 0,100% 100%,77% 100%,51% 100%,24% 100%,0 100%);
+  transition: transform .4s, clip-path .4s;
+}
+.lab-raised .lab-print {
+  transform: rotateX(var(--pitch,-1deg)) rotateY(var(--roll,.4deg)) rotate(var(--spin,0deg));
+  clip-path: polygon(0 0,16% .55%,35% .75%,56% .64%,78% .32%,100% .86%,100% 99.1%,77% 99.45%,51% 99.34%,24% 99.52%,0 100%);
+  transition: transform .19s ease-out, clip-path .4s;
+}
+.lab-print img { width: 100%; height: 100%; object-fit: contain }
+.lab-print::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(112deg,#fff5dc23,transparent 23%,#ffedc720 var(--gloss,50%),transparent 78%,#ffeed31a);
+  opacity: 0;
+  transition: opacity .36s;
+}
+.lab-raised .lab-print::after { opacity: .62 }
+
+/* The light passes just once over the map pin, lens, price tag or cat portrait. */
+.lab-print > span {
+  position: absolute;
+  opacity: 0;
+  border-radius: 50%;
+  aspect-ratio: 1;
+  translate: -50% -50%;
+}
+.lab-beacon { width: 20%; left: 92.67%; top: 42.08%; border: .16cqw solid #ffda78; box-shadow: 0 0 .45cqw #ffb74c }
+.lab-raised .lab-beacon { animation: lab-wave 1.38s ease-out .34s }
+@keyframes lab-wave { 0% { scale: .18 } 22% { opacity: .82 } 100% { scale: 1; opacity: 0 } }
+.lab-headlamp, .lab-price { background: radial-gradient(#fff8d6,#ffc65a80 23%,transparent 69%) }
+.lab-headlamp { left: 31.8%; top: 72.9%; width: 5.2% }
+.lab-price { left: 66.9%; top: 88.8%; width: 3%; --delay: 1.04s }
+.lab-price + .lab-price { left: 69.33%; top: 90.44%; --delay: 1.2s }
+.lab-price + .lab-price + .lab-price { left: 71.76%; top: 92.1%; --delay: 1.36s }
+.lab-raised .lab-headlamp { animation: lab-spark 1.75s ease-in-out .12s }
+.lab-raised .lab-price { animation: lab-spark .37s ease-in-out var(--delay) }
+@keyframes lab-spark { 50% { opacity: .81 } }
+.lab-lens, .lab-ink {
+  width: 20%;
+  left: 25.35%;
+  top: 38.68%;
+  background: linear-gradient(114deg,transparent 44%,#fff0b896,transparent 55%) 100% 0 / 260% 100%;
+}
+.lab-ink { width: 27%; left: 72%; top: 30% }
+.lab-raised :is(.lab-lens,.lab-ink) { animation: lab-glint 1.47s ease-in-out .22s }
+@keyframes lab-glint {
+  28%,66% { opacity: .62 }
+  100% { background-position: 0 0 }
+}
+
+@media (max-width: 700px), (max-width: 1120px) and (max-aspect-ratio: 9/10) {
+  .lab-project, .lab-project[data-project="garage-sale"] {
+    grid-template-columns: 100%;
+    grid-template-areas: "meta" "print" "info";
+    gap: 0;
+    padding: 6.8cqw 2cqw;
+    scroll-margin-top: 38cqw;
+  }
+  .lab-project:first-child { padding-top: .6cqw }
+  .lab-project:last-child {
+    min-height: calc(51svh + 43cqw);
+    align-content: start;
+    padding-bottom: max(12cqw,env(safe-area-inset-bottom));
+  }
+  .lab-copy { display: contents }
+  .lab-meta { grid-area: meta; margin: 0 0 11.85cqw; font-size: max(14px,4.08cqw); gap: 4cqw }
+  .lab-folio { width: 18.6cqw }
+  .lab-status { gap: .4em }
+  .lab-status::before { width: 2em }
+  .lab-project[data-project="museum-project"] .lab-status { font-size: .88em }
+  .lab-info { grid-area: info; padding-top: 16.3cqw }
+  .lab-title { font-size: 14.8cqw }
+  html[lang="en"] .lab-project[data-project="kill-line"] .lab-title em { scale: 1.12 1 }
+  .lab-project[data-project="garage-sale"] .lab-title { font-size: 15.95cqw }
+  html[lang="zh-Hans"] .lab-project:not([data-project="garage-sale"]) .lab-title { font-size: 13.7cqw }
+  .lab-description { margin-top: 6.3cqw; font-size: max(16px,4.75cqw); line-height: 1.18 }
+  html[lang="zh-Hans"] .lab-description { max-width: 18em }
+  .lab-action { margin-top: 7cqw; font-size: max(21px,6.2cqw) }
+  .lab-poster { scroll-margin-top: 59cqw }
+  .lab-lift { perspective: 152cqw }
+  .lab-study { width: 39.8%; border-radius: .37cqw }
+  .lab-top { top: 10%; right: 17.8% }
+  .lab-bottom { left: 17.4%; bottom: 9% }
+  .lab-raised .lab-top { transform: translate(49.5%,-131%) rotate(7deg) }
+  .lab-raised .lab-bottom { transform: translate(-49%,104%) rotate(-5.3deg) }
+  .lab-raised .lab-lift { box-shadow: .23cqw 1.5cqw 2.5cqw #000a }
+  .lab-lift { transition-delay: 55ms; transition-duration: .425s }
+  .lab-beacon { border-width: .26cqw }
+}
+@media (prefers-reduced-motion: reduce) {
+  .lab-poster .lab-top { transform: translate(41%,-60%) rotate(8deg) }
+  .lab-poster .lab-bottom { transform: translate(-43%,57%) rotate(-6deg) }
+  .lab-project[data-project="museum-project"] .lab-raised .lab-top { transform: translate(3%,-21%) rotate(10deg) }
+  .lab-poster :is(.lab-lift,.lab-print,.lab-scrap) { transform: none; clip-path: none }
+  .lab-poster .lab-print::after { opacity: 0 }
+}
