@@ -9,7 +9,8 @@ const projects = [
   },
   {
     id: 'garage-sale', cover: 'garage', sketch: 'garage',
-    name: ['Garage Sale', 'Garage Sale'],
+    name: ['Garage Sale: Treasure Match', '车库寻宝'],
+    page: './labs/garage-sale/',
     heading: ['Garage <em>Sale</em>', 'Garage <em>Sale</em>'],
     description: ['Match three treasures at a time<br> in a garage full of memories.', '在装满回忆的车库里，把旧物三三配对。'],
     detail: '<span class="lab-lens"></span><span class="lab-price"></span><span class="lab-price"></span><span class="lab-price"></span>'
@@ -47,6 +48,8 @@ function folio(position) {
 function projectCard(project, index) {
   const {id, cover, sketch, status, detail} = project
   const src = './art/sections/'
+  const action = project.page ? 'a' : 'button'
+  const attributes = project.page ? 'href="'+project.page+'"' : 'type="button" aria-haspopup="dialog"'
   return `<article class="lab-project" data-project="${id}" aria-labelledby="lab-${id}">
     <button class="lab-poster" type="button" ${id === 'museum-project' ? '' : 'aria-haspopup="dialog"'}>
       <span class="lab-scrap" aria-hidden="true"></span>
@@ -67,9 +70,9 @@ function projectCard(project, index) {
       <div class="lab-info">
         <h2 class="lab-title" id="lab-${id}"></h2>
         <p class="lab-description"></p>
-        ${id === 'museum-project' ? '' : `<button class="lab-action" type="button" aria-haspopup="dialog">
+        ${id === 'museum-project' ? '' : `<${action} class="lab-action" ${attributes}>
           <span></span><svg aria-hidden="true" viewBox="0 0 32 32"><use href="#arrow"/></svg>
-        </button>`}
+        </${action}>`}
       </div>
     </div>
   </article>`
@@ -94,11 +97,24 @@ export function mountLabs(host, {open, sound, local, narrow, intro}) {
       if (project.status) card.querySelector('.lab-status').textContent = local(...project.status)
       card.querySelector('.lab-title').innerHTML = local(...project.heading)
       card.querySelector('.lab-description').innerHTML = local(...project.description)
-      posters[i].setAttribute('aria-label', local('View ' + name, '查看' + name))
+      posters[i].setAttribute('aria-label', project.page
+        ? local(name + ' cover and sketches', name + '封面与手稿')
+        : local('View ' + name, '查看' + name))
       const button = card.querySelector('.lab-action')
       if (button) {
-        button.querySelector('span').textContent = local('Explore', '查看项目')
-        button.setAttribute('aria-label', local('Explore ' + name, '查看项目 · ' + name))
+        const label = project.page ? local('Explore & play', '介绍与试玩') : local('Explore', '查看项目')
+        button.querySelector('span').textContent = label
+        button.setAttribute('aria-label', label + ' · ' + name)
+        if (project.page) {
+          // Respect an explicit choice on the main site. Otherwise let the
+          // game's own eleven-language browser detection handle this visit.
+          const link = new URL(project.page, import.meta.url)
+          try {
+            const choice = localStorage.getItem('of.lang')
+            if (choice === 'zh' || choice === 'en') link.searchParams.set('lang', choice)
+          } catch {}
+          button.href = link.href
+        }
       }
     })
   }

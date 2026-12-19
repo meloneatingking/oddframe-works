@@ -1,0 +1,423 @@
+<!doctype html>
+<html lang="es" data-locale="es" data-languages="en zh zh-Hant ja ko es pt-BR de fr th ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#1c0f0a">
+<meta name="description" content="Tesoros en el garaje · Toca un objeto que no esté tapado para colocarlo en la bandeja. Junta tres iguales para eliminarlos. ¿Podrás vaciar los estantes antes de llenar los siete espacios?">
+<title>Tesoros en el garaje</title>
+<link rel="icon" href="./play/index.apple-touch-icon.png">
+<link rel="preload" href="./cover.png" as="image">
+<link rel="stylesheet" href="./landing.css">
+<link rel="stylesheet" href="./languages.css">
+<script src="./languages.js"></script>
+<link rel="stylesheet" href="./oddframe.css">
+</head>
+<body>
+<main>
+ <div class="hero">
+  <div class="wrap">
+   <header>
+    <div class="brand"><img src="./play/index.apple-touch-icon.png" alt="">Oddframe</div>
+    <a class="labs-back" href="../../labs/"><span aria-hidden="true">←</span> Labs</a>
+    <details class="languages">
+<summary aria-label="Idioma · Español">
+<svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+<circle cx="12" cy="12" r="10"/><ellipse cx="12" cy="12" rx="4.5" ry="10"/><path d="M2 12h20"/></svg>
+Español</summary>
+<nav aria-label="Idioma"><a href="index.html?lang=en" lang="en" hreflang="en">English</a><a href="zh.html" lang="zh-Hans" hreflang="zh-Hans">简体中文</a><a href="zh-Hant.html" lang="zh-Hant" hreflang="zh-Hant">繁體中文</a><a href="ja.html" lang="ja" hreflang="ja">日本語</a><a href="ko.html" lang="ko" hreflang="ko">한국어</a><a href="es.html" lang="es" hreflang="es" aria-current="page">Español</a><a href="pt-BR.html" lang="pt-BR" hreflang="pt-BR">Português</a><a href="de.html" lang="de" hreflang="de">Deutsch</a><a href="fr.html" lang="fr" hreflang="fr">Français</a><a href="th.html" lang="th" hreflang="th">ไทย</a><a href="ru.html" lang="ru" hreflang="ru">Русский</a></nav></details>
+   </header>
+   <section class="scene">
+    <div class="copy">
+     <div class="edition" id="edition">Reto web · Gratis y sin anuncios</div>
+     <h1 aria-label="Tesoros en el garaje"><span id="name">Tesoros</span><em id="subtitle">en el garaje</em></h1>
+     <p id="rules">Toca un objeto que no esté tapado para colocarlo en la bandeja. Junta tres iguales para eliminarlos. ¿Podrás vaciar los estantes antes de llenar los siete espacios?</p>
+     <p class="mode" id="mode">En el nivel 2 puedes conseguir cartas para deshacer y mezclar. En la web no hay segundas vidas y el nivel maestro no reparte cartas al azar.</p>
+     <div class="actions">
+      <a class="play" id="play" href="./play/?lang=es">Jugar en el navegador</a>
+      <label class="trial"><span>Idioma del juego</span><select id="trial"><option lang="en" value="en">English</option><option lang="zh-Hans" value="zh">简体中文</option><option lang="es" value="es" selected>Español</option></select></label>
+     </div>
+    </div>
+    <div class="finds" aria-hidden="true">
+     <img class="bear" src="./bear.png" alt=""><img class="camera" src="./camera.png" alt=""><img class="car" src="./car.png" alt="">
+    </div>
+   </section>
+  </div>
+ </div>
+ <aside>
+  <div class="wrap release">
+   <svg viewBox="0 0 90 96" aria-hidden="true" fill="none" stroke="#ffcb72" stroke-width="3">
+    <rect x="10" y="15" width="48" height="69" rx="6" fill="#754326" transform="rotate(-13 34 49)"/>
+    <g transform="rotate(10 57 46)"><rect x="32" y="9" width="50" height="72" rx="6" fill="#234257"/>
+     <rect x="37" y="14" width="40" height="62" rx="3" stroke-width="1"/>
+     <path d="m57 27 4 13 13 5-13 4-4 14-5-14-12-4 12-5Z" fill="#ffd781" stroke="none"/>
+    </g>
+   </svg>
+   <div><h2 id="invite">¿Quieres segundas vidas y cartas sorpresa?</h2>
+    <p id="release">Tenemos previsto lanzar la versión móvil en App Store y Google Play. ¡No te la pierdas!</p>
+    <div class="stores" id="stores"></div>
+   </div>
+  </div>
+ </aside>
+ <div class="studies">
+  <a class="wrap" href="../../labs/?project=garage-sale">
+   <span aria-hidden="true" class="prints">
+    <img alt="" loading="lazy" src="../../art/sections/garage.webp">
+    <img alt="" loading="lazy" src="../../art/sections/garage-a.webp">
+    <img alt="" loading="lazy" src="../../art/sections/garage-b.webp">
+   </span>
+   <span class="album-label">Portada y bocetos</span>
+   <span class="open-album" aria-hidden="true">↗</span>
+  </a>
+ </div>
+</main>
+<footer class="foot"><div class="wrap">
+ <span>Oddframe</span>
+ <div class="help">
+  <a id="support" href="./support/es.html">Ayuda</a>
+  <a id="privacy" href="./privacy/es.html">Política de privacidad</a>
+  <a id="report" href="./support/es.html#report-ad">Reportar un anuncio de la app</a>
+ </div>
+</div></footer>
+<template id="game-head">
+		<meta charset="utf-8">
+		<meta name="viewport" content="width=device-width, user-scalable=no, initial-scale=1.0, viewport-fit=cover">
+		<title>Garage Sale · Treasure Match</title>
+		<link rel="preload" href="loading-art.png" as="image" fetchpriority="high">
+		<style>
+html, body, #canvas {
+	margin: 0;
+	padding: 0;
+	border: 0;
+}
+
+body {
+	color: white;
+	background-color: black;
+	overflow: hidden;
+	touch-action: none;
+}
+
+#canvas {
+	display: block;
+}
+
+#canvas:focus {
+	outline: none;
+}
+
+#status, #status-splash, #status-progress {
+	position: absolute;
+	left: 0;
+	right: 0;
+}
+
+#status, #status-splash {
+	top: 0;
+	bottom: 0;
+}
+
+#status {
+	background-color: #242424;
+	display: flex;
+	flex-direction: column;
+	justify-content: center;
+	align-items: center;
+	visibility: hidden;
+}
+
+#status-splash {
+	max-height: 100%;
+	max-width: 100%;
+	margin: auto;
+}
+
+#status-splash.show-image--false {
+	display: none;
+}
+
+#status-splash.fullsize--true {
+	height: 100%;
+	width: 100%;
+	object-fit: contain;
+}
+
+#status-splash.use-filter--false {
+	image-rendering: pixelated;
+}
+
+#status-progress, #status-notice {
+	display: none;
+}
+
+#status-progress {
+	bottom: 10%;
+	width: 50%;
+	margin: 0 auto;
+}
+
+#status-notice {
+	background-color: #5b3943;
+	border-radius: 0.5rem;
+	border: 1px solid #9b3943;
+	color: #e0e0e0;
+	font-family: 'Noto Sans', 'Droid Sans', Arial, sans-serif;
+	line-height: 1.3;
+	margin: 0 2rem;
+	overflow: hidden;
+	padding: 1rem;
+	text-align: center;
+	z-index: 1;
+}
+		
+html,body,#canvas {height:100%;width:100%;background:#1c100b;touch-action:none;overscroll-behavior:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+#status {
+	background:radial-gradient(ellipse at center,#6b3815,#1c0e08 78%);
+	box-sizing:border-box;
+	padding:max(12px,env(safe-area-inset-top)) max(14px,env(safe-area-inset-right))
+		max(12px,env(safe-area-inset-bottom)) max(14px,env(safe-area-inset-left));
+	gap:clamp(10px,3vh,24px);
+}
+#badge {
+	display:block;
+	width:auto;
+	height:auto;
+	max-width:min(100%,820px);
+	max-height:84%;
+	min-height:0;
+	object-fit:contain;
+	border-radius:3.55% / 4.47%;
+	filter:drop-shadow(0 8px 24px #0c060470);
+}
+#status.failed #badge {max-height:38%}
+#status-progress {position:static;flex:none;margin:0;height:8px;width:min(76%,85vh,520px);accent-color:#ffbf46;border-radius:12px;overflow:hidden;border:0}
+#status-progress::-webkit-progress-bar {background:#2e170d}
+#status-progress::-webkit-progress-value {background:linear-gradient(0deg,#e58210,#ffe888)}
+#turn-hint {display:none;margin:0;padding:0 6vw;text-align:center;color:#ffe28a;font:bold clamp(18px,4.5vw,32px)/1.35 system-ui,sans-serif}
+@media (orientation:portrait) {
+  html.mobile #status:not(.failed) #badge {max-height:65%}
+  html.mobile #status:not(.failed) #turn-hint {display:block}
+}
+</style>
+		<link id="-gd-engine-icon" rel="icon" type="image/png" href="index.apple-touch-icon.png" />
+<link rel="apple-touch-icon" href="index.apple-touch-icon.png"/>
+
+	</template>
+<template id="game-body">
+		<canvas id="canvas">
+			Your browser does not support the canvas tag.
+		</canvas>
+
+		<noscript>
+			Your browser does not support JavaScript.
+		</noscript>
+
+		<div id="status">
+			<img id="badge" src="loading-art.png" width="1408" height="1117" fetchpriority="high" alt="Garage Sale · Treasure Match">
+			<progress id="status-progress"></progress>
+			<p id="turn-hint" role="status"></p>
+			<div id="status-notice"></div>
+		</div>
+		</template>
+<script>
+// Keep the click, audio and game in one document. Using the same /play/
+// address also leaves native navigation, Back and direct links available.
+document.getElementById("play").addEventListener("click", function (event) {
+ if (event.button !== 0 || event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
+ const head = document.getElementById("game-head").content;
+ const body = document.getElementById("game-body").content;
+ if (!body.querySelector('#canvas') || !window.history.pushState) return;
+ const target = this.href;
+ try {
+  const Audio = window.AudioContext || window.webkitAudioContext;
+  const context = new Audio();
+  window.garageAudio = context;
+  context.resume().catch(()=>{});
+ } catch (_) { /* Animation can play with audio unavailable. */ }
+ history.pushState({game:true},'',target);
+ event.preventDefault();
+ window.addEventListener("popstate",()=>location.reload(),{once:true});
+ window.scrollTo(0,0);
+ document.head.replaceChildren(head);
+ document.body.replaceChildren(body);
+ document.getElementById("status").style.visibility = "visible";
+ 
+// A desktop-style iPad browser may omit "iPad" from the user agent.
+window.garageMobile = !!(navigator.userAgentData?.mobile ||
+	/Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent) ||
+	(navigator.maxTouchPoints > 0 && navigator.platform === "MacIntel") ||
+	(matchMedia("(pointer:coarse)").matches && ("ontouchstart" in window || navigator.maxTouchPoints > 0)));
+const supported = ['zh','es','en'];
+const choice = new URLSearchParams(location.search).get('lang');
+window.garageChoice = supported.includes(choice) ? choice : '';
+window.garageLanguage = window.garageChoice || (navigator.languages || [navigator.language])
+	.map(locale => locale.split('-')[0].toLowerCase()).find(lang => supported.includes(lang)) || 'en';
+if (window.garageMobile) {
+	document.documentElement.classList.add('mobile');
+	const hint = document.getElementById('turn-hint');
+	hint.lang = window.garageLanguage;
+	hint.textContent = ({ zh:'请横屏游玩', es:'Gira tu dispositivo', en:'Rotate your device' })[hint.lang];
+}
+		
+ const library = document.createElement('script');
+ library.src = 'index.js';
+ library.addEventListener("load",()=>{
+  
+const GODOT_CONFIG = {"args":[],"canvasResizePolicy":2,"emscriptenPoolSize":8,"ensureCrossOriginIsolationHeaders":true,"executable":"index","experimentalVK":false,"fileSizes":{"index.pck":24803776,"index.wasm":38034280},"focusCanvas":true,"gdextensionLibs":[],"godotPoolSize":4};
+const GODOT_THREADS_ENABLED = false;
+const engine = new Engine(GODOT_CONFIG);
+
+// On mobile the existing site Play gesture has already started Web Audio.
+// The engine drives start, skip and orientation changes in animation time.
+window.garageIntroBubbles = (() => {
+	const wav = fetch('intro-bubbles.wav').then(r => r.ok ? r.arrayBuffer() : null).catch(() => null);
+	let decoded, source, sequence = 0;
+	// Decode while the engine downloads so the first pop isn't lost on slower devices.
+	function prepare(ctx) {
+		decoded ||= wav.then(data => data && ctx.decodeAudioData(data)).catch(() => null);
+		return decoded;
+	}
+	if (window.garageAudio) prepare(window.garageAudio);
+	function stop() {
+		sequence++;
+		if (source) {
+			source.stop();
+			source.disconnect();
+			source = null;
+		}
+	}
+	function play(offset) {
+		stop();
+		const ctx = window.garageAudio;
+		// On a direct visit with autoplay blocked, do not play late on the menu.
+		if (!ctx || ctx.state !== 'running') return;
+		const id = sequence, when = ctx.currentTime;
+		prepare(ctx).then(buffer => {
+			const position = offset + ctx.currentTime - when;
+			if (!buffer || position >= buffer.duration || id !== sequence || ctx.state !== 'running') return;
+			const gain = ctx.createGain();
+			gain.gain.value = Math.pow(10,-0.8/20);
+			gain.connect(ctx.destination);
+			const node = ctx.createBufferSource();
+			source = node;
+			node.buffer = buffer;
+			node.connect(gain);
+			node.onended = () => {
+				node.disconnect();
+				gain.disconnect();
+				if (source === node) source = null;
+			};
+			node.start(0, Math.max(0, position));
+		});
+	}
+	return {play, stop};
+})();
+
+(function () {
+	const statusOverlay = document.getElementById('status');
+	const statusProgress = document.getElementById('status-progress');
+	const statusNotice = document.getElementById('status-notice');
+
+	let initializing = true;
+	let statusMode = '';
+
+	function setStatusMode(mode) {
+		if (statusMode === mode || !initializing) {
+			return;
+		}
+		if (mode === 'hidden') {
+			statusOverlay.remove();
+			initializing = false;
+			return;
+		}
+		statusOverlay.style.visibility = 'visible';
+		statusProgress.style.display = mode === 'progress' ? 'block' : 'none';
+		statusNotice.style.display = mode === 'notice' ? 'block' : 'none';
+		statusMode = mode;
+	}
+
+	function setStatusNotice(text) {
+		while (statusNotice.lastChild) {
+			statusNotice.removeChild(statusNotice.lastChild);
+		}
+		const lines = text.split('\n');
+		lines.forEach((line) => {
+			statusNotice.appendChild(document.createTextNode(line));
+			statusNotice.appendChild(document.createElement('br'));
+		});
+	}
+
+	function displayFailureNotice(err) {
+		statusOverlay.classList.add('failed');
+		console.error(err);
+		if (err instanceof Error) {
+			setStatusNotice(err.message);
+		} else if (typeof err === 'string') {
+			setStatusNotice(err);
+		} else {
+			setStatusNotice('An unknown error occurred.');
+		}
+		setStatusMode('notice');
+		initializing = false;
+	}
+
+	const missing = Engine.getMissingFeatures({
+		threads: GODOT_THREADS_ENABLED,
+	});
+
+	if (missing.length !== 0) {
+		if (GODOT_CONFIG['serviceWorker'] && GODOT_CONFIG['ensureCrossOriginIsolationHeaders'] && 'serviceWorker' in navigator) {
+			let serviceWorkerRegistrationPromise;
+			try {
+				serviceWorkerRegistrationPromise = navigator.serviceWorker.getRegistration();
+			} catch (err) {
+				serviceWorkerRegistrationPromise = Promise.reject(new Error('Service worker registration failed.'));
+			}
+			// There's a chance that installing the service worker would fix the issue
+			Promise.race([
+				serviceWorkerRegistrationPromise.then((registration) => {
+					if (registration != null) {
+						return Promise.reject(new Error('Service worker already exists.'));
+					}
+					return registration;
+				}).then(() => engine.installServiceWorker()),
+				// For some reason, `getRegistration()` can stall
+				new Promise((resolve) => {
+					setTimeout(() => resolve(), 2000);
+				}),
+			]).then(() => {
+				// Reload if there was no error.
+				window.location.reload();
+			}).catch((err) => {
+				console.error('Error while registering service worker:', err);
+			});
+		} else {
+			// Display the message as usual
+			const missingMsg = 'Error\nThe following features required to run Godot projects on the Web are missing:\n';
+			displayFailureNotice(missingMsg + missing.join('\n'));
+		}
+	} else {
+		setStatusMode('progress');
+		engine.startGame({
+			'onProgress': function (current, total) {
+				if (current > 0 && total > 0) {
+					statusProgress.value = current;
+					statusProgress.max = total;
+				} else {
+					statusProgress.removeAttribute('value');
+					statusProgress.removeAttribute('max');
+				}
+			},
+		}).then(() => {
+			setStatusMode('hidden');
+		}, displayFailureNotice);
+	}
+}());
+		
+ },{once:true});
+ library.addEventListener("error",()=>location.replace(target),{once:true});
+ document.body.appendChild(library);
+});
+</script>
+</body>
+</html>
