@@ -18,6 +18,7 @@ const projects = [
   {
     id: 'museum-project', cover: 'museum', sketch: 'museum',
     name: ['Museum Ink', '艺游记'],
+    demo: './labs/museum-ink/',
     heading: ['Museum <em>Ink</em>', '艺游记'],
     status: ['In development', '开发中'],
     description: ['One art journal for every<br> museum you visit.', '走过不同的美术馆，把回忆留在同一本手账里。'],
@@ -48,8 +49,9 @@ function folio(position) {
 function projectCard(project, index) {
   const {id, cover, sketch, status, detail} = project
   const src = './art/sections/'
-  const action = project.page ? 'a' : 'button'
-  const attributes = project.page ? 'href="'+project.page+'"' : 'type="button" aria-haspopup="dialog"'
+  const href = project.demo || project.page
+  const action = href ? 'a' : 'button'
+  const attributes = href ? 'href="'+href+'"' : 'type="button" aria-haspopup="dialog"'
   return `<article class="lab-project" data-project="${id}" aria-labelledby="lab-${id}">
     <button class="lab-poster" type="button" ${id === 'museum-project' ? '' : 'aria-haspopup="dialog"'}>
       <span class="lab-scrap" aria-hidden="true"></span>
@@ -70,9 +72,9 @@ function projectCard(project, index) {
       <div class="lab-info">
         <h2 class="lab-title" id="lab-${id}"></h2>
         <p class="lab-description"></p>
-        ${id === 'museum-project' ? '' : `<${action} class="lab-action" ${attributes}>
+        <${action} class="lab-action" ${attributes}>
           <span></span><svg aria-hidden="true" viewBox="0 0 32 32"><use href="#arrow"/></svg>
-        </${action}>`}
+        </${action}>
       </div>
     </div>
   </article>`
@@ -102,7 +104,8 @@ export function mountLabs(host, {open, sound, local, narrow, intro}) {
         : local('View ' + name, '查看' + name))
       const button = card.querySelector('.lab-action')
       if (button) {
-        const label = project.page ? local('Explore & play', '介绍与试玩') : local('Explore', '查看项目')
+        const label = project.demo ? local('Try the demo', '体验演示')
+          : project.page ? local('Explore & play', '介绍与试玩') : local('Explore', '查看项目')
         button.querySelector('span').textContent = label
         button.setAttribute('aria-label', label + ' · ' + name)
         if (project.page) {

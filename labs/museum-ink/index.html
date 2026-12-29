@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#fcf9f1">
+  <title>Museum Ink — An art journal for every museum</title>
+  <meta name="description" content="Follow Ink the cat through a painting, take a short museum tour and save one detail in your art journal. An interactive preview by Oddframe Works.">
+  <link rel="icon" href="art/ink.webp">
+  <link rel="stylesheet" href="exhibit.css">
+  <script src="exhibit.js" defer></script>
+</head>
+<body>
+<svg width="0" height="0" aria-hidden="true" style="position:absolute">
+  <symbol id="arr" viewBox="0 0 24 24"><path d="M3 12h17m-7-7 7 7-7 7" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="play" viewBox="0 0 24 24"><path d="M6 4.7q0-2.2 1.95-1.05L21 11q1.7 1 0 2L7.95 20.35Q6 21.5 6 19.3z" fill="currentColor"/></symbol>
+  <symbol id="close" viewBox="0 0 24 24"><path d="M5 5l14 14M5 19 19 5" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round"/></symbol>
+</svg>
+<header class="top wrap">
+ <a class="brand" href="#"><img src="art/ink.webp" width="58" height="58" alt=""><span>Museum <i>Ink</i></span></a>
+ <nav aria-label="Main"><a href="#films">Short films</a><button data-open>Interactive demo <svg><use href="#arr"/></svg></button></nav>
+</header>
+<main id="home">
+ <section class="cover wrap" aria-labelledby="hero-head">
+  <div class="words">
+   <h1 id="hero-head">Every museum.<br><i>One <span>journal.<svg viewBox="0 0 325 26" preserveAspectRatio="none" aria-hidden="true"><path d="M4 21Q124 -3 310 7L324 11Q146 8 8 24L12 21L0 23L27 16L5 19ZM76 18Q149 7 313 14Q209 11 76 18"/></svg></span></i></h1>
+   <p>Meet Ink, your museum cat. Follow a clue through a painting, plan a visit, and keep the little things you noticed along the way.</p>
+   <div class="actions"><button class="go" data-open>Try the demo <svg><use href="#arr"/></svg></button>
+   <button class="watch" data-film="journey"><span><svg><use href="#play"/></svg></span>Watch the film</button></div>
+  </div>
+  <div class="collection">
+   <div class="matte"></div>
+   <button class="card" data-film="journey" aria-label="Watch Ink jump through a painting. Play Through the Frame.">
+     <img src="art/postcard.webp" width="1742" height="903" alt="Ink peers out of a paper frame beside a river, a clock tower and a vermilion sun.">
+     <span class="under"><span></span><i>From New York to Paris</i></span>
+   </button>
+   <span class="tape"></span>
+   <div class="postmark"><img src="demo/art/stamp-met.webp" alt=""><svg viewBox="0 0 120 70" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 13C47 -13 76 37 118 12M2 25C47 -1 76 49 118 24M2 37C47 11 76 61 118 36M2 49C47 23 76 73 118 48M2 61C47 35 76 85 118 60"/></svg></div>
+  </div>
+ </section>
+ <section id="films" class="reels">
+  <div class="wrap">
+   <div class="filmhead"><h2>Short films</h2><span></span><img src="demo/art/walking.webp" alt=""></div>
+   <div class="row">
+    <button data-film="journey" class="film"><span class="shot"><img src="films/journey.jpg" alt="Ink reaches for a gold butterfly from a sailboat at sunrise."><span class="start"><svg><use href="#play"/></svg></span><small>0:30</small></span><b>Through the Frame</b><em>Ink’s adventure</em></button>
+    <button data-film="tour" class="film"><span class="shot"><img src="films/tour.jpg" alt="Ink tucks a golden wheat stalk into a journal as a visitor writes about the wind."><span class="start"><svg><use href="#play"/></svg></span><small>0:23</small></span><b>A Little Wind</b><em>How it works</em></button>
+    <button data-film="spot" class="film"><span class="shot"><img src="films/spot.jpg" alt="Ink peers through a brass magnifying glass with one paw raised."><span class="start"><svg><use href="#play"/></svg></span><small>0:14</small></span><b>The White Iris</b><em>A game of observation</em></button>
+   </div>
+  </div>
+ </section>
+ <div class="wrap footer"><a class="return" href="../../labs/"><svg><use href="#arr"/></svg> Oddframe Works</a><button id="sources">Art credits</button></div>
+</main>
+<dialog class="screen" aria-labelledby="filmtitle">
+ <div class="playerbar"><h2 id="filmtitle"></h2><button class="cross" data-close aria-label="Close film"><svg><use href="#close"/></svg></button></div>
+ <video controls playsinline preload="none"></video>
+ <div class="after"><p id="logline"></p><button class="go" id="continue">Try the demo <svg><use href="#arr"/></svg></button></div>
+</dialog>
+<dialog class="look" aria-labelledby="looktitle">
+ <div class="playerbar"><h2 id="looktitle">Find the white iris</h2><button class="cross" data-close aria-label="Close art hunt"><svg><use href="#close"/></svg></button></div>
+ <div class="painting"><button class="hunt" aria-label="Search the painting. Use arrow keys to move and Enter to check."><img src="demo/art/getty-90.PA.20.webp" alt="Van Gogh’s Irises, a garden of blue flowers and long, curving green leaves."><span class="lens"></span></button><img class="seal" src="demo/art/stamp-getty.webp" alt="Los Angeles stamp"></div>
+ <div class="after"><p role="status" id="answer">Tap the white flower in Van Gogh’s garden.</p><button class="go" id="reveal">Show me <svg><use href="#arr"/></svg></button></div>
+</dialog>
+<dialog class="try" aria-labelledby="trialtitle">
+ <div class="trialinfo"><div class="trialtop"><strong id="trialtitle">Interactive demo</strong><button id="restore">Reset</button><button class="cross" data-close aria-label="Close demo"><svg><use href="#close"/></svg></button></div>
+ <div class="about">
+  <img src="demo/art/peek.webp" alt="">
+  <h2>Take a little <i>detour.</i></h2>
+  <p>Two museums, five paintings. Try the phone or jump to a chapter.</p>
+  <div class="chapters">
+    <button data-chapter="explore"><small>01</small><span>Explore</span><svg><use href="#arr"/></svg></button>
+    <button data-chapter="world"><small>02</small><span>My World</span><svg><use href="#arr"/></svg></button>
+    <button data-chapter="journal"><small>03</small><span>Journal</span><svg><use href="#arr"/></svg></button>
+  </div>
+  <div class="hint" aria-live="polite" id="hint">Try searching for “Van Gogh”.</div>
+ </div>
+ <div class="note">Sample visit · Notes disappear on reload.</div></div>
+ <div class="device"><iframe src="demo/index.html" title="Museum Ink sample visit" referrerpolicy="no-referrer"></iframe></div>
+</dialog>
+<dialog class="credits" aria-labelledby="credittitle">
+ <div class="playerbar"><h2 id="credittitle">Art credits</h2><button class="cross" data-close aria-label="Close credits"><svg><use href="#close"/></svg></button></div>
+ <div>
+ <p>Museum Ink is an independent project by Halfbeat at Oddframe Works. Ink’s trips are imaginary. The routes are examples and the passport stamps are original illustrations.</p>
+ <h3>The Metropolitan Museum of Art</h3>
+ <p>Vincent van Gogh, <a href="https://www.metmuseum.org/art/collection/search/436535">Wheat Field with Cypresses</a>, <a href="https://www.metmuseum.org/art/collection/search/436534">Roses</a> and <a href="https://www.metmuseum.org/art/collection/search/436528">Irises</a>. Édouard Manet, <a href="https://www.metmuseum.org/art/collection/search/436947">Boating</a>. The Met Open Access.</p>
+ <h3>J. Paul Getty Museum, Los Angeles</h3>
+ <p>Rembrandt van Rijn, <a href="https://www.getty.edu/art/collection/object/103QTM">Rembrandt Laughing</a>. Vincent van Gogh, <a href="https://www.getty.edu/art/collection/object/103JNH">Irises</a>. Getty Open Content.</p>
+ <h3>National Gallery of Art, Washington</h3>
+ <p>Claude Monet, <a href="https://www.nga.gov/artworks/74796-japanese-footbridge">The Japanese Footbridge</a>, 1899. The sunrise and Mount Fuji scenes are original animated landscapes.</p>
+ <p>Collection sources reviewed December 28, 2026. No museum affiliation or live display information is implied.</p></div>
+</dialog>
+<noscript><p>Open the <a href="demo/index.html">interactive preview</a> with JavaScript enabled. Watch <a href="films/journey.mp4">Through the Frame</a>, <a href="films/tour.mp4">A Little Wind</a> or <a href="films/spot.mp4">The White Iris</a>.</p></noscript>
+</body></html>
